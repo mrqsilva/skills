@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="gdi-meta" content="__GDI_META__" />
+  <title>__PAGE_TITLE__</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #121821;
+      --bg-soft: #17202b;
+      --bg-hover: #1e2937;
+      --border: #263241;
+      --border-strong: #374659;
+      --text: #e6edf3;
+      --text-muted: #9aa7b6;
+      --text-dim: #6e7b8b;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --add: #2ea043;
+      --add-text: #7ee787;
+      --add-bg: rgba(46, 160, 67, 0.14);
+      --add-word: rgba(46, 160, 67, 0.34);
+      --del: #f85149;
+      --del-text: #ffa198;
+      --del-bg: rgba(248, 81, 73, 0.14);
+      --del-word: rgba(248, 81, 73, 0.34);
+      --mod: #d29922;
+      --mod-text: #f2cc60;
+      --mod-bg: rgba(210, 153, 34, 0.15);
+      --doc: #a371f7;
+      --doc-bg: rgba(163, 113, 247, 0.14);
+      --cfg: #39c5cf;
+      --cfg-bg: rgba(57, 197, 207, 0.14);
+      --ext: #8b949e;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --tok-kw: #ff7b72;
+      --tok-str: #a5d6ff;
+      --tok-cmt: #7d8590;
+      --tok-num: #79c0ff;
+      --tok-tag: #7ee787;
+      --tok-fn: #d2a8ff;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef2f6;
+      --bg-hover: #e5ebf1;
+      --border: #d0d7de;
+      --border-strong: #afb8c1;
+      --text: #1f2328;
+      --text-muted: #57606a;
+      --text-dim: #6e7781;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.1);
+      --add: #1a7f37;
+      --add-text: #116329;
+      --add-bg: #e6ffec;
+      --add-word: #abf2bc;
+      --del: #cf222e;
+      --del-text: #82071e;
+      --del-bg: #ffebe9;
+      --del-word: #ffcecb;
+      --mod: #9a6700;
+      --mod-text: #7d4e00;
+      --mod-bg: #fff8c5;
+      --doc: #8250df;
+      --doc-bg: rgba(130, 80, 223, 0.1);
+      --cfg: #0a7b83;
+      --cfg-bg: rgba(10, 123, 131, 0.1);
+      --ext: #6e7781;
+      --shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
+      --tok-kw: #cf222e;
+      --tok-str: #0a3069;
+      --tok-cmt: #6e7781;
+      --tok-num: #0550ae;
+      --tok-tag: #116329;
+      --tok-fn: #8250df;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    code, pre { font-family: var(--mono); }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+    }
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .badge.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .badge.add { border-color: var(--add); color: var(--add-text); background: var(--add-bg); }
+    .badge.del { border-color: var(--del); color: var(--del-text); background: var(--del-bg); }
+    .badge.mod { border-color: var(--mod); color: var(--mod-text); background: var(--mod-bg); }
+    .badge.doc { border-color: var(--doc); color: var(--doc); background: var(--doc-bg); }
+    .badge.cfg { border-color: var(--cfg); color: var(--cfg); background: var(--cfg-bg); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .progress-bar {
+      width: 96px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--add);
+      transition: width 0.2s ease;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); text-decoration: none; }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    /* Main container */
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+    .card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+    .small { font-size: 12px; }
+
+    /* Overview Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--text-muted); }
+    .kpi .value { font-size: 24px; font-weight: 700; margin-top: 2px; font-family: var(--mono); }
+    .kpi.add .value { color: var(--add-text); }
+    .kpi.del .value { color: var(--del-text); }
+    .kpi.doc .value { color: var(--doc); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .theme-card {
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .theme-card:hover { border-color: var(--accent); background: var(--bg-hover); }
+    .theme-card .t-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+    .theme-card p { margin: 6px 0 8px; font-size: 12.5px; color: var(--text-muted); }
+    .file-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .chip-btn { cursor: pointer; }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hotspot-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .hotspot-item:hover { border-color: var(--accent); background: var(--bg-hover); }
+    .hotspot-item:last-child { margin-bottom: 0; }
+    .sev-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .sev-alta { background: var(--del); }
+    .sev-media { background: var(--mod); }
+    .sev-baixa { background: var(--add); }
+
+    /* Graph Panel */
+    .graph-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .graph-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 14px;
+      min-height: 560px;
+    }
+    @media (max-width: 1080px) { .graph-layout { grid-template-columns: 1fr; } }
+    .graph-stage {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 560px;
+      user-select: none;
+    }
+    #comm-svg { width: 100%; height: 560px; display: block; cursor: grab; }
+    #comm-svg.panning { cursor: grabbing; }
+    .graph-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      opacity: 0.94;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+    .graph-inspector {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      max-height: 560px;
+      overflow-y: auto;
+    }
+    .node-group { cursor: pointer; }
+    .node-rect { transition: stroke-width 0.15s ease, filter 0.15s ease; }
+    .node-group.selected .node-rect { stroke-width: 2.5px; stroke: var(--accent) !important; }
+    .edge-path { fill: none; cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+    .edge-path.selected { stroke-width: 3.4px !important; }
+    .edge-label-bg { fill: var(--bg-elev); opacity: 0.88; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 14px; cursor: pointer; }
+    .conn-row {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-soft);
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    /* Flows */
+    .flow-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px) { .flow-compare { grid-template-columns: 1fr; } }
+    .flow-col {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .flow-col.before { border-top: 3px solid var(--del); }
+    .flow-col.after { border-top: 3px solid var(--add); }
+    .flow-col h4 { margin: 0 0 10px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .flow-step {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .flow-step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .flow-actor { font-weight: 600; font-size: 12.5px; }
+    .flow-arrow { text-align: center; color: var(--text-dim); font-size: 14px; line-height: 1.2; padding: 3px 0; }
+
+    /* Docs */
+    .gap-card {
+      border: 1px solid var(--mod);
+      background: var(--mod-bg);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .doc-item {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Diff Explorer */
+    .diff-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .diff-layout { grid-template-columns: 1fr; } }
+    .diff-sidebar {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      overflow-y: auto;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .sidebar-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .file-group-title {
+      font-size: 11.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin: 12px 0 5px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .file-row:hover { background: var(--bg-hover); }
+    .file-row.active { background: var(--accent-soft); border-color: var(--accent); }
+    .file-row.reviewed .file-row-name { text-decoration: line-through; color: var(--text-dim); }
+    .file-row input[type="checkbox"] { accent-color: var(--add); cursor: pointer; flex-shrink: 0; }
+    .file-row-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+    }
+    .st-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .st-A { color: var(--add-text); background: var(--add-bg); }
+    .st-D { color: var(--del-text); background: var(--del-bg); }
+    .st-M { color: var(--mod-text); background: var(--mod-bg); }
+    .st-R { color: var(--cfg); background: var(--cfg-bg); }
+    .stat-mini { font-family: var(--mono); font-size: 11px; flex-shrink: 0; }
+    .stat-mini .p { color: var(--add-text); }
+    .stat-mini .m { color: var(--del-text); }
+
+    .diff-viewer {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .diff-file-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diff-file-path {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .diff-note-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 720px) { .diff-note-bar { grid-template-columns: 1fr; } }
+    .note-box { padding: 7px 10px; border-radius: 7px; background: var(--bg-soft); border: 1px solid var(--border); }
+    .note-box strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); display: block; margin-bottom: 2px; }
+
+    .diff-scroll { overflow-x: auto; }
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.48;
+      tab-size: 2;
+    }
+    .diff-table td { padding: 0 8px; vertical-align: top; border: none; }
+    .ln-num {
+      width: 44px;
+      min-width: 44px;
+      text-align: right;
+      color: var(--text-dim);
+      user-select: none;
+      border-right: 1px solid var(--border) !important;
+      padding-right: 8px !important;
+    }
+    .ln-code { white-space: pre; padding-left: 10px !important; }
+    .ln-code.sbs-col { width: 50%; max-width: 0; overflow: hidden; text-overflow: clip; white-space: pre-wrap; word-break: break-word; }
+    .hunk-row td {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .row-add td { background: var(--add-bg); }
+    .row-del td { background: var(--del-bg); }
+    .row-omit td { background: var(--mod-bg); color: var(--mod-text); padding: 6px 10px; font-style: italic; }
+    .cell-add { background: var(--add-bg); }
+    .cell-del { background: var(--del-bg); }
+    .cell-empty { background: var(--bg-soft); }
+    .w-add { background: var(--add-word); border-radius: 2px; }
+    .w-del { background: var(--del-word); border-radius: 2px; }
+
+    /* Syntax tokens */
+    .tk-kw { color: var(--tok-kw); }
+    .tk-str { color: var(--tok-str); }
+    .tk-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tk-num { color: var(--tok-num); }
+    .tk-tag { color: var(--tok-tag); }
+    .tk-fn { color: var(--tok-fn); }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .commit-row {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .commit-row:last-child { border-bottom: none; }
+    .commit-sha { font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="title-block">
+          <h1 id="report-title">Git Diff Interativo</h1>
+          <div class="meta-badges" id="header-badges"></div>
+        </div>
+        <div class="header-actions">
+          <div class="progress-wrap" title="Arquivos marcados como revisados neste navegador">
+            <span id="review-label">0/0 revisados</span>
+            <div class="progress-bar"><div class="progress-fill" id="review-fill"></div></div>
+          </div>
+          <a class="btn btn-sm" href="../index.html">← Índice</a>
+          <button class="btn btn-sm" id="theme-toggle" type="button">☀ Claro</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tab-nav">
+        <button class="tab-btn active" data-tab="overview">Visão Geral</button>
+        <button class="tab-btn" data-tab="graph">Mapa de Comunicações <span class="tab-count" id="cnt-edges">0</span></button>
+        <button class="tab-btn" data-tab="flows">Fluxos Antes vs. Depois <span class="tab-count" id="cnt-flows">0</span></button>
+        <button class="tab-btn" data-tab="docs">Documentação <span class="tab-count" id="cnt-docs">0</span></button>
+        <button class="tab-btn" data-tab="diffs">Explorador de Diffs <span class="tab-count" id="cnt-files">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab-panel active" id="tab-overview"></section>
+
+    <section class="tab-panel" id="tab-graph">
+      <div class="graph-toolbar">
+        <div class="filter-group" id="edge-filters">
+          <span class="small muted">Arestas:</span>
+          <button class="btn btn-sm active" data-edge-filter="all">Todas</button>
+          <button class="btn btn-sm" data-edge-filter="added">Novas</button>
+          <button class="btn btn-sm" data-edge-filter="modified">Alteradas</button>
+          <button class="btn btn-sm" data-edge-filter="removed">Removidas</button>
+          <button class="btn btn-sm" data-edge-filter="unchanged">Mantidas</button>
+          <label class="btn btn-sm" style="gap:5px;">
+            <input type="checkbox" id="toggle-docs-nodes" checked /> Docs
+          </label>
+          <label class="btn btn-sm" style="gap:5px;">
+            <input type="checkbox" id="toggle-ctx-nodes" checked /> Contexto
+          </label>
+        </div>
+        <div class="filter-group">
+          <button class="btn btn-sm" id="zoom-out" title="Diminuir zoom">−</button>
+          <button class="btn btn-sm" id="zoom-fit" title="Ajustar visualização">Ajustar</button>
+          <button class="btn btn-sm" id="zoom-in" title="Aumentar zoom">+</button>
+        </div>
+      </div>
+      <div class="graph-layout">
+        <div class="graph-stage">
+          <svg id="comm-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="graph-legend">
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--add)"></span>Nova</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--mod)"></span>Alterada</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--del)"></span>Removida</span>
+            <span class="leg-item"><span class="leg-swatch" style="background:var(--ext)"></span>Mantida</span>
+            <span class="leg-item dim">Arraste nós ou o fundo • Roda = zoom</span>
+          </div>
+        </div>
+        <aside class="graph-inspector" id="graph-inspector">
+          <div class="empty-state small">
+            Clique em um <strong>nó</strong> ou em uma <strong>seta</strong> do mapa para inspecionar papel, conexões e abrir o diff correspondente.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-flows"></section>
+    <section class="tab-panel" id="tab-docs"></section>
+
+    <section class="tab-panel" id="tab-diffs">
+      <div class="diff-layout">
+        <aside class="diff-sidebar">
+          <input class="search-input" id="file-search" type="search" placeholder="Filtrar arquivo por nome ou pasta..." />
+          <div class="sidebar-row">
+            <button class="btn btn-sm active" id="group-theme">Por Tema</button>
+            <button class="btn btn-sm" id="group-tree">Árvore</button>
+            <span class="small dim" id="active-theme-badge"></span>
+          </div>
+          <div class="sidebar-row" id="kind-filters">
+            <button class="btn btn-sm active" data-kfilter="all">Todos</button>
+            <button class="btn btn-sm" data-kfilter="code">Código</button>
+            <button class="btn btn-sm" data-kfilter="doc">Docs</button>
+            <button class="btn btn-sm" data-kfilter="test">Testes</button>
+            <button class="btn btn-sm" data-kfilter="pending">Não revisados</button>
+          </div>
+          <div class="sidebar-row">
+            <label class="small muted" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="hide-noise" /> Ocultar ruído/binários
+            </label>
+          </div>
+          <div id="file-list"></div>
+        </aside>
+        <div class="diff-viewer" id="diff-viewer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>window.__GDI_DATA__ = /*__REPORT_DATA__*/null;</script>
+  <script>
+    (function () {
+      const DATA = window.__GDI_DATA__;
+      if (!DATA) {
+        document.body.innerHTML = "<div style='padding:40px;font-family:sans-serif'><h2>Dados do relatório não encontrados.</h2></div>";
+        return;
+      }
+
+      const { meta, stats, commits, semantic, files } = DATA;
+      const FILE_MAP = new Map(files.map((f) => [f.path, f]));
+      const REVIEW_KEY = "gdi-reviewed:" + meta.reportId;
+      const THEME_KEY = "gdi-theme";
+
+      let reviewed = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(REVIEW_KEY) || "[]");
+        if (Array.isArray(saved)) reviewed = new Set(saved);
+      } catch (_) {}
+
+      const state = {
+        tab: "overview",
+        selectedFile: files.find((f) => !f.isNoise)?.path || files[0]?.path || "",
+        groupMode: "theme",
+        activeThemeId: "",
+        kindFilter: "all",
+        hideNoise: false,
+        search: "",
+        diffMode: "sbs", // "sbs" | "unified"
+        expandedNoise: new Set(),
+        edgeFilter: "all",
+        showDocsNodes: true,
+        showCtxNodes: true,
+        selectedGraphItem: null, // { type: 'node'|'edge', ... }
+      };
+
+      // Theme setup
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        const btn = document.getElementById("theme-toggle");
+        if (btn) btn.textContent = t === "dark" ? "☀ Claro" : "☾ Escuro";
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+      applyTheme(savedTheme);
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+        if (state.tab === "graph") renderGraph();
+      });
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function saveReviewed() {
+        try { localStorage.setItem(REVIEW_KEY, JSON.stringify(Array.from(reviewed))); } catch (_) {}
+        updateReviewProgress();
+      }
+
+      function updateReviewProgress() {
+        const total = files.length;
+        const done = files.filter((f) => reviewed.has(f.path)).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById("review-label").textContent = `${done}/${total} revisados`;
+        document.getElementById("review-fill").style.width = `${pct}%`;
+      }
+
+      function switchTab(name) {
+        state.tab = name;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
+        if (name === "graph") renderGraph();
+        if (name === "diffs") { renderFileList(); renderDiffViewer(); }
+      }
+
+      function openFileDiff(path) {
+        if (!FILE_MAP.has(path)) return;
+        state.selectedFile = path;
+        state.activeThemeId = "";
+        state.kindFilter = "all";
+        state.search = "";
+        document.getElementById("file-search").value = "";
+        document.querySelectorAll("#kind-filters .btn").forEach((b) => b.classList.toggle("active", b.dataset.kfilter === "all"));
+        switchTab("diffs");
+      }
+
+      function openThemeInDiffs(themeId) {
+        state.activeThemeId = themeId;
+        state.groupMode = "theme";
+        document.getElementById("group-theme").classList.add("active");
+        document.getElementById("group-tree").classList.remove("active");
+        const theme = (semantic.themes || []).find((t) => t.id === themeId);
+        if (theme && theme.files.length) state.selectedFile = theme.files[0];
+        switchTab("diffs");
+      }
+
+      // Header
+      function renderHeader() {
+        document.getElementById("report-title").textContent = semantic.title || "Git Diff Interativo";
+        const riskClass = semantic.riskLevel === "alto" ? "del" : semantic.riskLevel === "medio" ? "mod" : "add";
+        const badges = [
+          `<span class="badge">${esc(meta.repoName)}</span>`,
+          `<span class="badge accent">branch: ${esc(meta.branch)}</span>`,
+          `<span class="badge">${esc(meta.mode)}: ${esc(meta.targetId)}</span>`,
+          `<span class="badge ${riskClass}">risco: ${esc(semantic.riskLevel)}</span>`,
+          `<span class="badge add">+${stats.additions}</span>`,
+          `<span class="badge del">-${stats.deletions}</span>`,
+          `<span class="badge doc">${stats.docsChanged} docs</span>`,
+        ];
+        if (meta.generatedAt) {
+          badges.push(`<span class="badge">${esc(meta.generatedAt.replace("T", " "))}</span>`);
+        }
+        document.getElementById("header-badges").innerHTML = badges.join("");
+        document.getElementById("cnt-edges").textContent = (semantic.communications?.edges || []).length;
+        document.getElementById("cnt-flows").textContent = (semantic.flows || []).length;
+        document.getElementById("cnt-docs").textContent = stats.docsChanged + ((semantic.documentation?.gaps || []).length ? "!" : "");
+        document.getElementById("cnt-files").textContent = files.length;
+        updateReviewProgress();
+      }
+
+      // Tab 1: Overview
+      function renderOverview() {
+        const themesHtml = (semantic.themes || []).map((t) => `
+          <button class="theme-card" type="button" data-theme-id="${esc(t.id)}">
+            <div class="t-head">
+              <span>${esc(t.name)}</span>
+              <span class="tab-count">${t.files.length}</span>
+            </div>
+            <p>${esc(t.summary || "Arquivos agrupados neste tema.")}</p>
+            <div class="file-chips">
+              ${t.files.slice(0, 4).map((fp) => `<span class="chip">${esc(fp.split("/").pop())}</span>`).join("")}
+              ${t.files.length > 4 ? `<span class="chip">+${t.files.length - 4}</span>` : ""}
+            </div>
+          </button>
+        `).join("");
+
+        const hotspotsHtml = (semantic.hotspots || []).length
+          ? semantic.hotspots.map((h) => `
+              <div class="hotspot-item" data-open-file="${esc(h.file)}">
+                <span class="sev-dot sev-${esc(h.severity)}"></span>
+                <div>
+                  <div style="font-family:var(--mono);font-size:12.5px;font-weight:600;">${esc(h.file)}</div>
+                  <div class="small muted">${esc(h.reason)}</div>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="small muted">Nenhum hotspot crítico destacado.</div>`;
+
+        const commitsHtml = (commits || []).length
+          ? `<div class="card">
+              <h2>Commits no escopo (${commits.length})</h2>
+              ${commits.map((c) => `
+                <div class="commit-row">
+                  <span class="commit-sha">${esc(c.sha)}</span>
+                  <span style="flex:1">${esc(c.subject)}</span>
+                  <span class="dim small">${esc(c.author)} • ${esc(c.date)}</span>
+                </div>
+              `).join("")}
+            </div>`
+          : "";
+
+        document.getElementById("tab-overview").innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi"><div class="label">Arquivos alterados</div><div class="value">${stats.filesChanged}</div></div>
+            <div class="kpi add"><div class="label">Linhas adicionadas</div><div class="value">+${stats.additions}</div></div>
+            <div class="kpi del"><div class="label">Linhas removidas</div><div class="value">-${stats.deletions}</div></div>
+            <div class="kpi"><div class="label">Código / Config / Testes</div><div class="value">${stats.codeChanged}/${stats.configChanged}/${stats.testsChanged}</div></div>
+            <div class="kpi doc"><div class="label">Documentos tocados</div><div class="value">${stats.docsChanged}</div></div>
+            <div class="kpi"><div class="label">Ruído / Binários</div><div class="value">${stats.noiseFiles}</div></div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h2>Resumo Executivo</h2>
+              <p style="margin:0;white-space:pre-line;">${esc(semantic.executiveSummary)}</p>
+              <div class="sidebar-row" style="margin-top:14px;">
+                <button class="btn btn-sm" id="ov-go-graph">Ver Mapa de Comunicações</button>
+                <button class="btn btn-sm" id="ov-go-diffs">Abrir Explorador de Diffs</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Hotspots de Revisão</h2>
+              ${hotspotsHtml}
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Agrupamento Semântico por Tema</h2>
+            <div class="theme-grid">${themesHtml}</div>
+          </div>
+
+          ${commitsHtml}
+        `;
+
+        document.getElementById("ov-go-graph")?.addEventListener("click", () => switchTab("graph"));
+        document.getElementById("ov-go-diffs")?.addEventListener("click", () => switchTab("diffs"));
+        document.querySelectorAll("#tab-overview [data-theme-id]").forEach((el) => {
+          el.addEventListener("click", () => openThemeInDiffs(el.dataset.themeId));
+        });
+        document.querySelectorAll("#tab-overview [data-open-file]").forEach((el) => {
+          el.addEventListener("click", () => openFileDiff(el.dataset.openFile));
+        });
+      }
+
+      // Tab 2: Interactive SVG Graph
+      const graphPos = new Map();
+      const graphView = { tx: 20, ty: 20, scale: 1 };
+      let graphInitialized = false;
+
+      function computeGraphLayout(nodes) {
+        const order = { doc: 0, config: 1, code: 2, test: 3, external: 4 };
+        const cols = new Map();
+        nodes.forEach((n) => {
+          const c = order[n.kind] ?? 2;
+          if (!cols.has(c)) cols.set(c, []);
+          cols.get(c).push(n);
+        });
+        const activeCols = Array.from(cols.keys()).sort((a, b) => a - b);
+        const colSpacing = 250;
+        const rowSpacing = 96;
+        activeCols.forEach((cKey, ci) => {
+          const list = cols.get(cKey);
+          list.sort((a, b) => a.label.localeCompare(b.label));
+          list.forEach((n, ri) => {
+            if (!graphPos.has(n.id)) {
+              graphPos.set(n.id, {
+                x: 60 + ci * colSpacing,
+                y: 55 + ri * rowSpacing + (ci % 2) * 26,
+              });
+            }
+          });
+        });
+      }
+
+      function edgeColor(status) {
+        if (status === "added") return "var(--add)";
+        if (status === "modified") return "var(--mod)";
+        if (status === "removed") return "var(--del)";
+        return "var(--ext)";
+      }
+
+      function nodeAccent(kind) {
+        if (kind === "doc") return "var(--doc)";
+        if (kind === "config") return "var(--cfg)";
+        if (kind === "test") return "var(--add)";
+        if (kind === "external") return "var(--ext)";
+        return "var(--accent)";
+      }
+
+      function renderGraphInspector() {
+        const box = document.getElementById("graph-inspector");
+        const sel = state.selectedGraphItem;
+        if (!sel) {
+          box.innerHTML = `<div class="empty-state small">Clique em um <strong>nó</strong> ou em uma <strong>seta</strong> do mapa para inspecionar papel, conexões e abrir o diff correspondente.</div>`;
+          return;
+        }
+        const edges = semantic.communications?.edges || [];
+        if (sel.type === "node") {
+          const n = sel.node;
+          const note = semantic.fileNotes?.[n.id];
+          const inEdges = edges.filter((e) => e.to === n.id);
+          const outEdges = edges.filter((e) => e.from === n.id);
+          const hasDiff = FILE_MAP.has(n.id);
+          box.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <h3 style="margin:0;word-break:break-word;">${esc(n.label)}</h3>
+                <div class="small muted" style="font-family:var(--mono);word-break:break-all;">${esc(n.id)}</div>
+              </div>
+              <span class="badge">${esc(n.kind)}</span>
+            </div>
+            ${note ? `
+              <div style="margin-top:12px;">
+                <div class="small"><strong>Papel:</strong> ${esc(note.role)}</div>
+                <div class="small muted" style="margin-top:6px;"><strong>Antes:</strong> ${esc(note.beforeSummary)}</div>
+                <div class="small" style="margin-top:4px;"><strong>Agora:</strong> ${esc(note.afterSummary)}</div>
+              </div>
+            ` : `<div class="small muted" style="margin-top:10px;">Nó de contexto / externo (${esc(n.status)}).</div>`}
+            ${hasDiff ? `<div style="margin-top:12px;"><button class="btn btn-sm active" id="insp-open-file">Abrir diff deste arquivo</button></div>` : ""}
+            <h3 style="margin:14px 0 6px;">Conexões (${inEdges.length + outEdges.length})</h3>
+            ${outEdges.map((e) => `
+              <div class="conn-row">
+                <span class="badge ${e.status === "added" ? "add" : e.status === "modified" ? "mod" : e.status === "removed" ? "del" : ""}">${esc(e.status)}</span>
+                <div style="margin-top:3px;">→ <strong>${esc(e.to.split("/").pop())}</strong> <span class="dim">(${esc(e.label || e.kind)})</span></div>
+              </div>
+            `).join("")}
+            ${inEdges.map((e) => `
+              <div class="conn-row">
+                <span class="badge ${e.status === "added" ? "add" : e.status === "modified" ? "mod" : e.status === "removed" ? "del" : ""}">${esc(e.status)}</span>
+                <div style="margin-top:3px;">← <strong>${esc(e.from.split("/").pop())}</strong> <span class="dim">(${esc(e.label || e.kind)})</span></div>
+              </div>
+            `).join("")}
+            ${!inEdges.length && !outEdges.length ? `<div class="small muted">Sem conexões mapeadas.</div>` : ""}
+          `;
+          document.getElementById("insp-open-file")?.addEventListener("click", () => openFileDiff(n.id));
+        } else {
+          const e = sel.edge;
+          box.innerHTML = `
+            <span class="badge ${e.status === "added" ? "add" : e.status === "modified" ? "mod" : e.status === "removed" ? "del" : ""}">${esc(e.status)} • ${esc(e.kind)}</span>
+            <h3 style="margin:10px 0 4px;">${esc(e.label || "Comunicação")}</h3>
+            <div class="small" style="font-family:var(--mono);word-break:break-all;">
+              ${esc(e.from)}<br/>↓<br/>${esc(e.to)}
+            </div>
+            <div class="note-box" style="margin-top:12px;">
+              <strong>Antes</strong>
+              <span class="small">${esc(e.before || "Não informado.")}</span>
+            </div>
+            <div class="note-box" style="margin-top:8px;">
+              <strong>Agora</strong>
+              <span class="small">${esc(e.after || "Não informado.")}</span>
+            </div>
+            <div class="sidebar-row" style="margin-top:12px;">
+              ${FILE_MAP.has(e.from) ? `<button class="btn btn-sm" id="insp-from">Diff origem</button>` : ""}
+              ${FILE_MAP.has(e.to) ? `<button class="btn btn-sm" id="insp-to">Diff destino</button>` : ""}
+            </div>
+          `;
+          document.getElementById("insp-from")?.addEventListener("click", () => openFileDiff(e.from));
+          document.getElementById("insp-to")?.addEventListener("click", () => openFileDiff(e.to));
+        }
+      }
+
+      function renderGraph() {
+        const svg = document.getElementById("comm-svg");
+        const allNodes = semantic.communications?.nodes || [];
+        const allEdges = semantic.communications?.edges || [];
+
+        const visibleNodes = allNodes.filter((n) => {
+          if (!state.showDocsNodes && n.kind === "doc") return false;
+          if (!state.showCtxNodes && n.status === "context") return false;
+          return true;
+        });
+        const visIds = new Set(visibleNodes.map((n) => n.id));
+        const visibleEdges = allEdges.filter((e) => {
+          if (!visIds.has(e.from) || !visIds.has(e.to)) return false;
+          if (state.edgeFilter !== "all" && e.status !== state.edgeFilter) return false;
+          return true;
+        });
+
+        if (!visibleNodes.length) {
+          svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="var(--text-muted)" font-size="14">Nenhum nó visível com os filtros atuais.</text>`;
+          return;
+        }
+
+        computeGraphLayout(visibleNodes);
+        if (!graphInitialized) {
+          graphInitialized = true;
+          fitGraph(visibleNodes);
+        }
+
+        const NW = 186;
+        const NH = 54;
+        const statusLabel = { added: "novo", modified: "mod", deleted: "rem", renamed: "ren", context: "ctx" };
+
+        let defs = `<defs>`;
+        ["added", "modified", "removed", "unchanged"].forEach((st) => {
+          defs += `<marker id="arrow-${st}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${edgeColor(st)}"></path>
+          </marker>`;
+        });
+        defs += `</defs>`;
+
+        let edgesSvg = "";
+        visibleEdges.forEach((e, idx) => {
+          const p1 = graphPos.get(e.from);
+          const p2 = graphPos.get(e.to);
+          if (!p1 || !p2) return;
+          const x1 = p1.x + NW / 2, y1 = p1.y + NH / 2;
+          const x2 = p2.x + NW / 2, y2 = p2.y + NH / 2;
+          const dx = x2 - x1, dy = y2 - y1;
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist, uy = dy / dist;
+          const sx = x1 + ux * (Math.abs(ux) > Math.abs(uy) ? NW / 2 : (NH / 2) / Math.max(0.2, Math.abs(uy)));
+          const sy = y1 + uy * (Math.abs(ux) > Math.abs(uy) ? (NW / 2) / Math.max(0.2, Math.abs(ux)) : NH / 2);
+          const ex = x2 - ux * (Math.abs(ux) > Math.abs(uy) ? NW / 2 + 6 : (NH / 2 + 6) / Math.max(0.2, Math.abs(uy)));
+          const ey = y2 - uy * (Math.abs(ux) > Math.abs(uy) ? (NW / 2 + 6) / Math.max(0.2, Math.abs(ux)) : NH / 2 + 6);
+          const curve = Math.min(45, dist * 0.14);
+          const cx = (sx + ex) / 2 - uy * curve;
+          const cy = (sy + ey) / 2 + ux * curve;
+          const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+          const dash = e.status === "removed" ? 'stroke-dasharray="6 4"' : "";
+          const edgeKey = `${e.from}→${e.to}:${e.kind}:${e.label || ""}`;
+          const isSel = state.selectedGraphItem?.type === "edge" && state.selectedGraphItem.key === edgeKey;
+          const lx = (sx + 2 * cx + ex) / 4;
+          const ly = (sy + 2 * cy + ey) / 4;
+          const lbl = e.label ? e.label.slice(0, 22) : "";
+          edgesSvg += `<g class="edge-group" data-edge-idx="${idx}" data-edge-key="${esc(edgeKey)}">
+            <path class="edge-hit" d="${d}"></path>
+            <path class="edge-path ${isSel ? "selected" : ""}" d="${d}" stroke="${edgeColor(e.status)}" stroke-width="${e.status === "unchanged" ? 1.4 : 2.1}" ${dash} marker-end="url(#arrow-${e.status})" opacity="${e.status === "unchanged" ? 0.65 : 0.92}"></path>
+            ${lbl ? `<rect class="edge-label-bg" x="${(lx - lbl.length * 3.1 - 4).toFixed(1)}" y="${(ly - 8).toFixed(1)}" width="${(lbl.length * 6.2 + 8).toFixed(1)}" height="15" rx="4"></rect>
+            <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--sans)">${esc(lbl)}</text>` : ""}
+          </g>`;
+        });
+
+        let nodesSvg = "";
+        visibleNodes.forEach((n) => {
+          const p = graphPos.get(n.id);
+          const isSel = state.selectedGraphItem?.type === "node" && state.selectedGraphItem.node.id === n.id;
+          const shortLbl = n.label.length > 21 ? n.label.slice(0, 20) + "…" : n.label;
+          const stTxt = statusLabel[n.status] || n.status;
+          const stColor = n.status === "added" ? "var(--add-text)" : n.status === "deleted" ? "var(--del-text)" : n.status === "modified" ? "var(--mod-text)" : "var(--text-dim)";
+          nodesSvg += `<g class="node-group ${isSel ? "selected" : ""}" data-node-id="${esc(n.id)}" transform="translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})">
+            <rect class="node-rect" width="${NW}" height="${NH}" rx="9" fill="var(--bg-elev)" stroke="${nodeAccent(n.kind)}" stroke-width="${n.status === "context" ? 1.2 : 1.7}" ${n.status === "context" ? 'stroke-dasharray="4 3"' : ""}></rect>
+            <rect x="0" y="8" width="4" height="${NH - 16}" rx="2" fill="${nodeAccent(n.kind)}"></rect>
+            <text x="13" y="24" font-size="12" font-weight="600" fill="var(--text)" font-family="var(--mono)">${esc(shortLbl)}</text>
+            <text x="13" y="42" font-size="10.5" fill="var(--text-dim)" font-family="var(--sans)">${esc(n.kind)}</text>
+            <text x="${NW - 10}" y="42" text-anchor="end" font-size="10" font-weight="600" fill="${stColor}" font-family="var(--mono)">${esc(stTxt)}</text>
+          </g>`;
+        });
+
+        svg.innerHTML = `${defs}<g id="graph-vp" transform="translate(${graphView.tx},${graphView.ty}) scale(${graphView.scale})">${edgesSvg}${nodesSvg}</g>`;
+
+        svg.querySelectorAll(".edge-group").forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const idx = Number(el.dataset.edgeIdx);
+            state.selectedGraphItem = { type: "edge", key: el.dataset.edgeKey, edge: visibleEdges[idx] };
+            renderGraph();
+            renderGraphInspector();
+          });
+        });
+
+        svg.querySelectorAll(".node-group").forEach((el) => {
+          const nid = el.dataset.nodeId;
+          el.addEventListener("pointerdown", (ev) => {
+            ev.stopPropagation();
+            const pos = graphPos.get(nid);
+            activeNodeDrag = {
+              nid,
+              node: visibleNodes.find((x) => x.id === nid),
+              startX: ev.clientX,
+              startY: ev.clientY,
+              origX: pos.x,
+              origY: pos.y,
+              moved: false,
+            };
+          });
+        });
+      }
+
+      let activeNodeDrag = null;
+
+      function fitGraph(nodes) {
+        const list = nodes || (semantic.communications?.nodes || []).filter((n) => graphPos.has(n.id));
+        if (!list.length) return;
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        list.forEach((n) => {
+          const p = graphPos.get(n.id);
+          if (!p) return;
+          minX = Math.min(minX, p.x);
+          minY = Math.min(minY, p.y);
+          maxX = Math.max(maxX, p.x + 190);
+          maxY = Math.max(maxY, p.y + 60);
+        });
+        const svg = document.getElementById("comm-svg");
+        const w = svg.clientWidth || 860;
+        const h = svg.clientHeight || 560;
+        const gw = Math.max(100, maxX - minX + 80);
+        const gh = Math.max(100, maxY - minY + 80);
+        const scale = Math.min(1.15, Math.max(0.35, Math.min(w / gw, h / gh)));
+        graphView.scale = scale;
+        graphView.tx = (w - (maxX - minX) * scale) / 2 - minX * scale;
+        graphView.ty = (h - (maxY - minY) * scale) / 2 - minY * scale;
+      }
+
+      // Pan, Zoom & Node Drag bindings (pointer listeners on window/svg so re-renders never drop capture)
+      (function bindGraphPanZoom() {
+        const svg = document.getElementById("comm-svg");
+        let panning = false, sx = 0, sy = 0, otx = 0, oty = 0;
+        svg.addEventListener("pointerdown", (ev) => {
+          panning = true; sx = ev.clientX; sy = ev.clientY; otx = graphView.tx; oty = graphView.ty;
+          svg.classList.add("panning");
+          svg.setPointerCapture(ev.pointerId);
+        });
+        window.addEventListener("pointermove", (ev) => {
+          if (activeNodeDrag) {
+            const dx = (ev.clientX - activeNodeDrag.startX) / graphView.scale;
+            const dy = (ev.clientY - activeNodeDrag.startY) / graphView.scale;
+            if (Math.hypot(dx, dy) > 3) activeNodeDrag.moved = true;
+            if (activeNodeDrag.moved) {
+              graphPos.set(activeNodeDrag.nid, { x: activeNodeDrag.origX + dx, y: activeNodeDrag.origY + dy });
+              renderGraph();
+            }
+            return;
+          }
+          if (!panning) return;
+          graphView.tx = otx + (ev.clientX - sx);
+          graphView.ty = oty + (ev.clientY - sy);
+          const vp = document.getElementById("graph-vp");
+          if (vp) vp.setAttribute("transform", `translate(${graphView.tx},${graphView.ty}) scale(${graphView.scale})`);
+        });
+        window.addEventListener("pointerup", (ev) => {
+          if (activeNodeDrag) {
+            const finished = activeNodeDrag;
+            activeNodeDrag = null;
+            if (!finished.moved && finished.node) {
+              state.selectedGraphItem = { type: "node", node: finished.node };
+              renderGraph();
+              renderGraphInspector();
+            }
+          }
+          if (panning) {
+            panning = false;
+            svg.classList.remove("panning");
+            try { if (svg.hasPointerCapture(ev.pointerId)) svg.releasePointerCapture(ev.pointerId); } catch (_) {}
+          }
+        });
+        svg.addEventListener("wheel", (ev) => {
+          ev.preventDefault();
+          const rect = svg.getBoundingClientRect();
+          const mx = ev.clientX - rect.left;
+          const my = ev.clientY - rect.top;
+          const factor = ev.deltaY < 0 ? 1.12 : 0.89;
+          const ns = Math.min(2.4, Math.max(0.28, graphView.scale * factor));
+          graphView.tx = mx - (mx - graphView.tx) * (ns / graphView.scale);
+          graphView.ty = my - (my - graphView.ty) * (ns / graphView.scale);
+          graphView.scale = ns;
+          const vp = document.getElementById("graph-vp");
+          if (vp) vp.setAttribute("transform", `translate(${graphView.tx},${graphView.ty}) scale(${graphView.scale})`);
+        }, { passive: false });
+      })();
+
+      document.querySelectorAll("#edge-filters [data-edge-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.edgeFilter = btn.dataset.edgeFilter;
+          document.querySelectorAll("#edge-filters [data-edge-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderGraph();
+        });
+      });
+      document.getElementById("toggle-docs-nodes").addEventListener("change", (ev) => { state.showDocsNodes = ev.target.checked; renderGraph(); });
+      document.getElementById("toggle-ctx-nodes").addEventListener("change", (ev) => { state.showCtxNodes = ev.target.checked; renderGraph(); });
+      document.getElementById("zoom-in").addEventListener("click", () => { graphView.scale = Math.min(2.4, graphView.scale * 1.18); renderGraph(); });
+      document.getElementById("zoom-out").addEventListener("click", () => { graphView.scale = Math.max(0.28, graphView.scale / 1.18); renderGraph(); });
+      document.getElementById("zoom-fit").addEventListener("click", () => { fitGraph(); renderGraph(); });
+
+      // Tab 3: Flows
+      function renderFlows() {
+        const flows = semantic.flows || [];
+        if (!flows.length) {
+          document.getElementById("tab-flows").innerHTML = `<div class="card empty-state">Nenhum fluxo Antes vs. Depois foi destacado neste relatório.</div>`;
+          return;
+        }
+        const renderSteps = (steps) => (steps || []).map((st, idx) => `
+          <div class="flow-step">
+            <div class="flow-step-head">
+              <span class="flow-actor">${esc(st.actor || "Etapa " + (idx + 1))}</span>
+              ${st.file ? `<button type="button" class="chip chip-btn" data-open-file="${esc(st.file)}">${esc(st.file.split("/").pop())}</button>` : ""}
+            </div>
+            <div class="small muted">${esc(st.detail)}</div>
+          </div>
+          ${idx < steps.length - 1 ? `<div class="flow-arrow">↓</div>` : ""}
+        `).join("");
+
+        document.getElementById("tab-flows").innerHTML = flows.map((fl) => `
+          <div class="card">
+            <h2>${esc(fl.name)}</h2>
+            <p class="muted small" style="margin:0;">${esc(fl.summary || "")}</p>
+            <div class="flow-compare">
+              <div class="flow-col before">
+                <h4>Antes</h4>
+                ${renderSteps(fl.beforeSteps)}
+              </div>
+              <div class="flow-col after">
+                <h4>Agora</h4>
+                ${renderSteps(fl.afterSteps)}
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll("#tab-flows [data-open-file]").forEach((el) => {
+          el.addEventListener("click", () => openFileDiff(el.dataset.openFile));
+        });
+      }
+
+      // Tab 4: Documentation
+      function renderDocs() {
+        const doc = semantic.documentation || { summary: "", changes: [], gaps: [] };
+        const gapsHtml = (doc.gaps || []).length
+          ? `<div class="card">
+              <h2>Alertas de possível documentação desatualizada (${doc.gaps.length})</h2>
+              ${doc.gaps.map((g) => `
+                <div class="gap-card">
+                  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                    <strong style="font-family:var(--mono);font-size:12.5px;">${esc(g.targetDoc)}</strong>
+                    <span class="badge mod">severidade: ${esc(g.severity)}</span>
+                  </div>
+                  <div class="small" style="margin-top:5px;">${esc(g.reason)}</div>
+                  ${(g.relatedFiles || []).length ? `<div class="file-chips" style="margin-top:7px;">${g.relatedFiles.map((fp) => `<button type="button" class="chip chip-btn" data-open-file="${esc(fp)}">${esc(fp)}</button>`).join("")}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>`
+          : `<div class="card"><h2>Alertas de documentação</h2><div class="small muted">Nenhum gap evidente de documentação desatualizada detectado neste diff.</div></div>`;
+
+        const changesHtml = (doc.changes || []).length
+          ? doc.changes.map((c) => `
+              <div class="doc-item">
+                <div style="flex:1;min-width:220px;">
+                  <div style="font-family:var(--mono);font-weight:600;font-size:13px;">${esc(c.file)}</div>
+                  <div class="small muted" style="margin-top:4px;">${esc(c.summary)}</div>
+                  ${(c.relatedFiles || []).length ? `<div class="file-chips" style="margin-top:7px;">${c.relatedFiles.map((fp) => `<button type="button" class="chip chip-btn" data-open-file="${esc(fp)}">${esc(fp.split("/").pop())}</button>`).join("")}</div>` : ""}
+                </div>
+                ${FILE_MAP.has(c.file) ? `<button class="btn btn-sm" data-open-file="${esc(c.file)}">Abrir diff</button>` : ""}
+              </div>
+            `).join("")
+          : `<div class="small muted">Nenhum documento foi alterado neste escopo.</div>`;
+
+        document.getElementById("tab-docs").innerHTML = `
+          <div class="card">
+            <h2>Panorama da Documentação</h2>
+            <p style="margin:0;">${esc(doc.summary || "Resumo de alterações documentais.")}</p>
+          </div>
+          ${gapsHtml}
+          <div class="card">
+            <h2>Documentos alterados (${(doc.changes || []).length})</h2>
+            ${changesHtml}
+          </div>
+        `;
+
+        document.querySelectorAll("#tab-docs [data-open-file]").forEach((el) => {
+          el.addEventListener("click", () => openFileDiff(el.dataset.openFile));
+        });
+      }
+
+      // Tab 5: Diff Explorer
+      function getFilteredFiles() {
+        const q = state.search.trim().toLowerCase();
+        const activeTheme = state.activeThemeId
+          ? (semantic.themes || []).find((t) => t.id === state.activeThemeId)
+          : null;
+        const themeSet = activeTheme ? new Set(activeTheme.files) : null;
+
+        return files.filter((f) => {
+          if (state.hideNoise && f.isNoise) return false;
+          if (themeSet && !themeSet.has(f.path)) return false;
+          if (q && !f.path.toLowerCase().includes(q)) return false;
+          if (state.kindFilter === "code" && (f.isDoc || f.isTest || f.isNoise)) return false;
+          if (state.kindFilter === "doc" && !f.isDoc) return false;
+          if (state.kindFilter === "test" && !f.isTest) return false;
+          if (state.kindFilter === "pending" && reviewed.has(f.path)) return false;
+          return true;
+        });
+      }
+
+      function renderFileRow(f, labelOverride) {
+        const isRev = reviewed.has(f.path);
+        const isAct = state.selectedFile === f.path;
+        return `
+          <div class="file-row ${isAct ? "active" : ""} ${isRev ? "reviewed" : ""}" data-select-file="${esc(f.path)}">
+            <input type="checkbox" ${isRev ? "checked" : ""} data-check-file="${esc(f.path)}" title="Marcar como revisado" />
+            <span class="st-tag st-${esc(f.status)}">${esc(f.status)}</span>
+            <span class="file-row-name" title="${esc(f.path)}">${esc(labelOverride || f.path.split("/").pop())}</span>
+            <span class="stat-mini"><span class="p">+${f.additions}</span> <span class="m">-${f.deletions}</span></span>
+          </div>
+        `;
+      }
+
+      function renderFileList() {
+        const listEl = document.getElementById("file-list");
+        const filtered = getFilteredFiles();
+        const themeBadge = document.getElementById("active-theme-badge");
+        if (state.activeThemeId) {
+          const t = (semantic.themes || []).find((x) => x.id === state.activeThemeId);
+          themeBadge.innerHTML = t ? `<button class="btn btn-sm" id="clear-theme">Tema: ${esc(t.name)} ×</button>` : "";
+          document.getElementById("clear-theme")?.addEventListener("click", () => {
+            state.activeThemeId = "";
+            renderFileList();
+          });
+        } else {
+          themeBadge.textContent = `${filtered.length}/${files.length}`;
+        }
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty-state small">Nenhum arquivo corresponde aos filtros.</div>`;
+          return;
+        }
+
+        const fSet = new Set(filtered.map((f) => f.path));
+        let html = "";
+        if (state.groupMode === "theme") {
+          (semantic.themes || []).forEach((t) => {
+            const members = t.files.filter((p) => fSet.has(p)).map((p) => FILE_MAP.get(p)).filter(Boolean);
+            if (!members.length) return;
+            html += `<div class="file-group-title"><span>${esc(t.name)}</span><span>${members.length}</span></div>`;
+            html += members.map((f) => renderFileRow(f, f.path.split("/").pop())).join("");
+          });
+        } else {
+          const byDir = new Map();
+          filtered.forEach((f) => {
+            const idx = f.path.lastIndexOf("/");
+            const dir = idx === -1 ? "/" : f.path.slice(0, idx);
+            if (!byDir.has(dir)) byDir.set(dir, []);
+            byDir.get(dir).push(f);
+          });
+          Array.from(byDir.keys()).sort().forEach((dir) => {
+            const members = byDir.get(dir);
+            html += `<div class="file-group-title"><span>${esc(dir)}</span><span>${members.length}</span></div>`;
+            html += members.map((f) => renderFileRow(f, f.path.split("/").pop())).join("");
+          });
+        }
+        listEl.innerHTML = html;
+
+        listEl.querySelectorAll("[data-select-file]").forEach((row) => {
+          row.addEventListener("click", (ev) => {
+            if (ev.target.matches('input[type="checkbox"]')) return;
+            state.selectedFile = row.dataset.selectFile;
+            renderFileList();
+            renderDiffViewer();
+          });
+        });
+        listEl.querySelectorAll("[data-check-file]").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const p = chk.dataset.checkFile;
+            if (chk.checked) reviewed.add(p); else reviewed.delete(p);
+            saveReviewed();
+            renderFileList();
+            if (state.selectedFile === p) renderDiffViewer();
+          });
+        });
+      }
+
+      // Safe offline syntax highlighter (always escapes raw text first via token builder)
+      const KW_PY = new Set(["def","class","return","if","elif","else","for","while","in","not","and","or","import","from","as","try","except","finally","with","yield","lambda","True","False","None","raise","pass","break","continue","async","await"]);
+      const KW_JS = new Set(["function","const","let","var","return","if","else","for","while","of","in","new","class","extends","import","export","from","default","try","catch","finally","throw","async","await","true","false","null","undefined","this","switch","case","break","continue","typeof"]);
+      const TOKEN_RE = /(\/\/.*$|#.*$|<!--[\s\S]*?-->|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|<\/?[A-Za-z][\w-]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+
+      function highlightText(text, lang) {
+        if (!text) return "";
+        if (lang === "text" || lang === "markdown") return esc(text);
+        const kwSet = lang === "python" ? KW_PY : (lang === "javascript" || lang === "typescript" || lang === "html" || lang === "json") ? KW_JS : null;
+        let out = "";
+        let last = 0;
+        TOKEN_RE.lastIndex = 0;
+        let m;
+        while ((m = TOKEN_RE.exec(text)) !== null) {
+          if (m.index > last) out += esc(text.slice(last, m.index));
+          const tok = m[0];
+          if ((tok.startsWith("//") && lang !== "python") || (tok.startsWith("#") && (lang === "python" || lang === "bash" || lang === "yaml" || lang === "toml")) || tok.startsWith("<!--")) {
+            out += `<span class="tk-cmt">${esc(tok)}</span>`;
+          } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith("`")) {
+            out += `<span class="tk-str">${esc(tok)}</span>`;
+          } else if (tok.startsWith("<") && (lang === "html" || lang === "xml")) {
+            out += `<span class="tk-tag">${esc(tok)}</span>`;
+          } else if (/^\d/.test(tok)) {
+            out += `<span class="tk-num">${esc(tok)}</span>`;
+          } else if (kwSet && kwSet.has(tok)) {
+            out += `<span class="tk-kw">${esc(tok)}</span>`;
+          } else {
+            out += esc(tok);
+          }
+          last = TOKEN_RE.lastIndex;
+        }
+        if (last < text.length) out += esc(text.slice(last));
+        return out;
+      }
+
+      // Inline diff highlight for paired del/add lines
+      function renderInlinePair(oldStr, newStr, lang) {
+        if (oldStr === newStr || Math.abs(oldStr.length - newStr.length) > 220 || oldStr.length > 320 || newStr.length > 320) {
+          return { oldHtml: highlightText(oldStr, lang), newHtml: highlightText(newStr, lang) };
+        }
+        let pre = 0;
+        while (pre < oldStr.length && pre < newStr.length && oldStr[pre] === newStr[pre]) pre++;
+        let suf = 0;
+        while (suf < (oldStr.length - pre) && suf < (newStr.length - pre) && oldStr[oldStr.length - 1 - suf] === newStr[newStr.length - 1 - suf]) suf++;
+        const oMid = oldStr.slice(pre, oldStr.length - suf);
+        const nMid = newStr.slice(pre, newStr.length - suf);
+        const oPre = oldStr.slice(0, pre), oSuf = oldStr.slice(oldStr.length - suf);
+        const nPre = newStr.slice(0, pre), nSuf = newStr.slice(newStr.length - suf);
+        return {
+          oldHtml: `${esc(oPre)}${oMid ? `<span class="w-del">${esc(oMid)}</span>` : ""}${esc(oSuf)}`,
+          newHtml: `${esc(nPre)}${nMid ? `<span class="w-add">${esc(nMid)}</span>` : ""}${esc(nSuf)}`,
+        };
+      }
+
+      function buildUnifiedHtml(f) {
+        let rows = "";
+        (f.hunks || []).forEach((h) => {
+          rows += `<tr class="hunk-row"><td colspan="3">${esc(h.header)}</td></tr>`;
+          (h.lines || []).forEach((ln) => {
+            if (ln.type === "omit") {
+              rows += `<tr class="row-omit"><td colspan="3">${esc(ln.text)}</td></tr>`;
+              return;
+            }
+            const cls = ln.type === "add" ? "row-add" : ln.type === "del" ? "row-del" : "";
+            const sign = ln.type === "add" ? "+" : ln.type === "del" ? "-" : " ";
+            rows += `<tr class="${cls}">
+              <td class="ln-num">${ln.oldNum ?? ""}</td>
+              <td class="ln-num">${ln.newNum ?? ""}</td>
+              <td class="ln-code">${sign}${highlightText(ln.text, f.language)}</td>
+            </tr>`;
+          });
+        });
+        return `<table class="diff-table"><tbody>${rows}</tbody></table>`;
+      }
+
+      function buildSideBySideHtml(f) {
+        let rows = "";
+        (f.hunks || []).forEach((h) => {
+          rows += `<tr class="hunk-row"><td colspan="4">${esc(h.header)}</td></tr>`;
+          const lines = h.lines || [];
+          let i = 0;
+          while (i < lines.length) {
+            const ln = lines[i];
+            if (ln.type === "omit") {
+              rows += `<tr class="row-omit"><td colspan="4">${esc(ln.text)}</td></tr>`;
+              i++;
+              continue;
+            }
+            if (ln.type === "ctx") {
+              const code = highlightText(ln.text, f.language);
+              rows += `<tr>
+                <td class="ln-num">${ln.oldNum ?? ""}</td>
+                <td class="ln-code sbs-col">${code}</td>
+                <td class="ln-num">${ln.newNum ?? ""}</td>
+                <td class="ln-code sbs-col">${code}</td>
+              </tr>`;
+              i++;
+              continue;
+            }
+            const dels = [];
+            while (i < lines.length && lines[i].type === "del") dels.push(lines[i++]);
+            const adds = [];
+            while (i < lines.length && lines[i].type === "add") adds.push(lines[i++]);
+            const maxLen = Math.max(dels.length, adds.length);
+            for (let k = 0; k < maxLen; k++) {
+              const d = dels[k], a = adds[k];
+              let oldHtml = "", newHtml = "";
+              if (d && a) {
+                const pair = renderInlinePair(d.text, a.text, f.language);
+                oldHtml = pair.oldHtml;
+                newHtml = pair.newHtml;
+              } else {
+                oldHtml = d ? highlightText(d.text, f.language) : "";
+                newHtml = a ? highlightText(a.text, f.language) : "";
+              }
+              rows += `<tr>
+                <td class="ln-num ${d ? "cell-del" : "cell-empty"}">${d ? d.oldNum : ""}</td>
+                <td class="ln-code sbs-col ${d ? "cell-del" : "cell-empty"}">${oldHtml}</td>
+                <td class="ln-num ${a ? "cell-add" : "cell-empty"}">${a ? a.newNum : ""}</td>
+                <td class="ln-code sbs-col ${a ? "cell-add" : "cell-empty"}">${newHtml}</td>
+              </tr>`;
+            }
+          }
+        });
+        return `<table class="diff-table"><tbody>${rows}</tbody></table>`;
+      }
+
+      function renderDiffViewer() {
+        const viewer = document.getElementById("diff-viewer");
+        const f = FILE_MAP.get(state.selectedFile);
+        if (!f) {
+          viewer.innerHTML = `<div class="empty-state">Selecione um arquivo à esquerda para visualizar o diff.</div>`;
+          return;
+        }
+        const note = semantic.fileNotes?.[f.path];
+        const isRev = reviewed.has(f.path);
+        const pathTitle = f.status === "R" && f.oldPath !== f.path ? `${f.oldPath} → ${f.path}` : f.path;
+
+        let bodyHtml = "";
+        if (f.isBinary) {
+          bodyHtml = `<div class="empty-state">Arquivo binário (${esc(f.status)}) — visualização textual indisponível.</div>`;
+        } else if (f.isNoise && !state.expandedNoise.has(f.path)) {
+          bodyHtml = `<div class="empty-state">
+            <p class="small">Arquivo de ruído/gerado colapsado automaticamente para manter a revisão limpa.</p>
+            <button class="btn btn-sm" id="expand-noise-btn">Expandir diff mesmo assim</button>
+          </div>`;
+        } else if (!(f.hunks || []).length) {
+          bodyHtml = `<div class="empty-state small">Sem linhas de diff para exibir (arquivo vazio ou apenas metadados).</div>`;
+        } else {
+          bodyHtml = `<div class="diff-scroll">${state.diffMode === "sbs" ? buildSideBySideHtml(f) : buildUnifiedHtml(f)}</div>`;
+        }
+
+        viewer.innerHTML = `
+          <div class="diff-file-header">
+            <div>
+              <div class="diff-file-path">${esc(pathTitle)}</div>
+              <div class="meta-badges" style="margin-top:4px;">
+                <span class="st-tag st-${esc(f.status)}">${esc(f.status)}</span>
+                <span class="badge">${esc(f.language)}</span>
+                ${f.isDoc ? `<span class="badge doc">doc</span>` : ""}
+                ${f.isTest ? `<span class="badge add">teste</span>` : ""}
+                ${f.untracked ? `<span class="badge mod">não rastreado</span>` : ""}
+                ${f.truncated ? `<span class="badge mod">truncado (-${f.omittedLines} linhas)</span>` : ""}
+                <span class="badge add">+${f.additions}</span>
+                <span class="badge del">-${f.deletions}</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <div class="filter-group">
+                <button class="btn btn-sm ${state.diffMode === "sbs" ? "active" : ""}" id="mode-sbs">Side-by-Side</button>
+                <button class="btn btn-sm ${state.diffMode === "unified" ? "active" : ""}" id="mode-uni">Unified</button>
+              </div>
+              <label class="btn btn-sm" style="gap:6px;">
+                <input type="checkbox" id="viewer-rev-chk" ${isRev ? "checked" : ""} /> Revisado
+              </label>
+            </div>
+          </div>
+          ${note ? `
+            <div class="diff-note-bar">
+              <div class="note-box"><strong>Antes</strong>${esc(note.beforeSummary)}</div>
+              <div class="note-box"><strong>Agora (${esc(note.role)})</strong>${esc(note.afterSummary)}</div>
+            </div>
+          ` : ""}
+          ${bodyHtml}
+        `;
+
+        document.getElementById("mode-sbs")?.addEventListener("click", () => { state.diffMode = "sbs"; renderDiffViewer(); });
+        document.getElementById("mode-uni")?.addEventListener("click", () => { state.diffMode = "unified"; renderDiffViewer(); });
+        document.getElementById("expand-noise-btn")?.addEventListener("click", () => { state.expandedNoise.add(f.path); renderDiffViewer(); });
+        document.getElementById("viewer-rev-chk")?.addEventListener("change", (ev) => {
+          if (ev.target.checked) reviewed.add(f.path); else reviewed.delete(f.path);
+          saveReviewed();
+          renderFileList();
+        });
+      }
+
+      // Sidebar controls
+      document.getElementById("file-search").addEventListener("input", (ev) => {
+        state.search = ev.target.value;
+        renderFileList();
+      });
+      document.getElementById("group-theme").addEventListener("click", () => {
+        state.groupMode = "theme";
+        document.getElementById("group-theme").classList.add("active");
+        document.getElementById("group-tree").classList.remove("active");
+        renderFileList();
+      });
+      document.getElementById("group-tree").addEventListener("click", () => {
+        state.groupMode = "tree";
+        document.getElementById("group-tree").classList.add("active");
+        document.getElementById("group-theme").classList.remove("active");
+        renderFileList();
+      });
+      document.querySelectorAll("#kind-filters [data-kfilter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.kindFilter = btn.dataset.kfilter;
+          document.querySelectorAll("#kind-filters [data-kfilter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderFileList();
+        });
+      });
+      document.getElementById("hide-noise").addEventListener("change", (ev) => {
+        state.hideNoise = ev.target.checked;
+        renderFileList();
+      });
+
+      // Tab buttons
+      document.querySelectorAll("#tab-nav .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Initial render
+      renderHeader();
+      renderOverview();
+      renderFlows();
+      renderDocs();
+      renderFileList();
+      renderDiffViewer();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Índice — Git Diff Interativo</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #121821;
+      --bg-soft: #17202b;
+      --bg-hover: #1e2937;
+      --border: #263241;
+      --text: #e6edf3;
+      --text-muted: #9aa7b6;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --add: #2ea043;
+      --add-text: #7ee787;
+      --add-bg: rgba(46, 160, 67, 0.14);
+      --del: #f85149;
+      --del-text: #ffa198;
+      --del-bg: rgba(248, 81, 73, 0.14);
+      --mod: #d29922;
+      --mod-text: #f2cc60;
+      --mod-bg: rgba(210, 153, 34, 0.15);
+      --doc: #a371f7;
+      --doc-bg: rgba(163, 113, 247, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef2f6;
+      --bg-hover: #e5ebf1;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #57606a;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.1);
+      --add: #1a7f37;
+      --add-text: #116329;
+      --add-bg: #e6ffec;
+      --del: #cf222e;
+      --del-text: #82071e;
+      --del-bg: #ffebe9;
+      --mod: #9a6700;
+      --mod-text: #7d4e00;
+      --mod-bg: #fff8c5;
+      --doc: #8250df;
+      --doc-bg: rgba(130, 80, 223, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+    header { background: var(--bg-elev); border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 19px; font-weight: 650; }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 16px; }
+    input, select, button {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+    input { flex: 1; min-width: 220px; }
+    button { cursor: pointer; background: var(--bg-soft); }
+    button:hover { background: var(--bg-hover); }
+    .grid { display: grid; gap: 12px; }
+    .report-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .report-card:hover { border-color: var(--accent); background: var(--bg-soft); }
+    .rc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .rc-title { font-size: 15px; font-weight: 650; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+    .badge.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .badge.add { border-color: var(--add); color: var(--add-text); background: var(--add-bg); }
+    .badge.del { border-color: var(--del); color: var(--del-text); background: var(--del-bg); }
+    .badge.mod { border-color: var(--mod); color: var(--mod-text); background: var(--mod-bg); }
+    .badge.doc { border-color: var(--doc); color: var(--doc); background: var(--doc-bg); }
+    .empty { padding: 40px 20px; text-align: center; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; }
+    main { padding: 0 24px 36px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container head-row">
+      <div>
+        <h1>Git Diff Interativo — Índice</h1>
+        <div class="muted" id="subtitle"></div>
+      </div>
+      <button type="button" id="theme-toggle">☀ Claro</button>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="controls">
+        <input type="search" id="search" placeholder="Buscar por título, branch, commit ou modo..." />
+        <select id="branch-filter"><option value="">Todas as branches</option></select>
+      </div>
+      <div class="grid" id="list"></div>
+    </div>
+  </main>
+
+  <script>window.__GDI_INDEX__ = /*__INDEX_DATA__*/null;</script>
+  <script>
+    (function () {
+      const DATA = window.__GDI_INDEX__ || { repoName: "", updatedAt: "", reports: [] };
+      const THEME_KEY = "gdi-theme";
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("theme-toggle").textContent = t === "dark" ? "☀ Claro" : "☾ Escuro";
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const reports = DATA.reports || [];
+      document.getElementById("subtitle").textContent =
+        `${DATA.repoName || "repositório"} • ${reports.length} relatório(s) • atualizado em ${(DATA.updatedAt || "").replace("T", " ")}`;
+
+      const branches = Array.from(new Set(reports.map((r) => r.branch).filter(Boolean))).sort();
+      const branchSel = document.getElementById("branch-filter");
+      branches.forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        branchSel.appendChild(opt);
+      });
+
+      function render() {
+        const q = document.getElementById("search").value.trim().toLowerCase();
+        const br = branchSel.value;
+        const filtered = reports.filter((r) => {
+          if (br && r.branch !== br) return false;
+          if (!q) return true;
+          const hay = `${r.title} ${r.branch} ${r.targetId} ${r.mode}`.toLowerCase();
+          return hay.includes(q);
+        });
+        const list = document.getElementById("list");
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty">Nenhum relatório encontrado com os filtros atuais.</div>`;
+          return;
+        }
+        list.innerHTML = filtered.map((r) => {
+          const riskCls = r.riskLevel === "alto" ? "del" : r.riskLevel === "medio" ? "mod" : "add";
+          return `
+            <a class="report-card" href="${esc(r.href)}">
+              <div class="rc-top">
+                <span class="rc-title">${esc(r.title || r.targetId)}</span>
+                <span class="muted">${esc((r.generatedAt || "").replace("T", " "))}</span>
+              </div>
+              <div class="badges">
+                <span class="badge accent">${esc(r.branch)}</span>
+                <span class="badge">${esc(r.mode)}: ${esc(r.targetId)}</span>
+                <span class="badge ${riskCls}">risco: ${esc(r.riskLevel || "baixo")}</span>
+                <span class="badge">${r.filesChanged || 0} arq.</span>
+                <span class="badge add">+${r.additions || 0}</span>
+                <span class="badge del">-${r.deletions || 0}</span>
+                <span class="badge doc">${r.docsChanged || 0} docs</span>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("search").addEventListener("input", render);
+      branchSel.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
